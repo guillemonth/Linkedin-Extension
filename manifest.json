@@ -1,0 +1,25 @@
+{
+    "name": "Linkedin Profile AI Reviewer",
+    "version": "0.1.0",
+    "manifest_version": 3,
+    "description": "Reviews the profile of a candidate on Linkedin using AI",
+    "permissions": [
+        "storage",
+        "tabs",
+        "activeTab"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["https://www.linkedin.com/in/*"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_title": "My Extension", 
+        "default_popup": "popup.html"
+    }
+}
