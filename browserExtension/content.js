@@ -1,9 +1,19 @@
+// import {BASE_URL} from "./config.js";
+const BASE_URL = "https://finch-new-totally.ngrok-free.app";
+
 async function main(){
-    sectionList = document.querySelectorAll('.pv-profile-card');
+    let candidateInfo = getCandidateInfo();
+    console.log("Candidate Info:", candidateInfo);
+    await sendDataToLLM(candidateInfo);
+}
+
+function getCandidateInfo(){
+    let sectionList = document.querySelectorAll('.pv-profile-card');
+    let parsedExperience = [];
     sectionList.forEach( (element) => {
         let content = element.children[1].innerText
         content = content.split("\n")[0];
-        let parsedExperience = [];
+        
         if (content !== "Experiencia" ){return;}
 
         let experiencesList = element.children[element.children.length -1].children[0].children;
@@ -61,11 +71,23 @@ async function main(){
         }
         console.log("Experiencias parseadas => ",parsedExperience);
     });
+
+    return parsedExperience;
+}
+
+async function sendDataToLLM(candidateInfo){
+    const res = await fetch(BASE_URL+"/candidate-info", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json"
+        },
+        body: JSON.stringify({experiences: candidateInfo})
+    });
+
+    const data = await res.json();
+    console.log("Response from backend:", data);
 }
 
 chrome.runtime.onMessage.addListener((msg) => {
-    console.log("Mensaje recibido:", msg);
-    if (msg.loadCompleted){
-        main()
-    }
+    main();
 });

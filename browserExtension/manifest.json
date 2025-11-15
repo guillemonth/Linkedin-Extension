@@ -1,6 +1,6 @@
 {
     "name": "Linkedin Profile AI Reviewer",
-    "version": "0.1.0",
+    "version": "0.1.2",
     "manifest_version": 3,
     "description": "Reviews the profile of a candidate on Linkedin using AI",
     "permissions": [
@@ -16,6 +16,12 @@
             "matches": ["https://www.linkedin.com/in/*"],
             "js": ["content.js"],
             "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["config.js"],
+            "matches": ["<all_urls>"]
         }
     ],
     "action": {
